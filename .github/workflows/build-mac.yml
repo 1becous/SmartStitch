@@ -26,8 +26,11 @@ jobs:
         run: |
           pyinstaller --noconfirm BuildNoIcon.spec
 
+      - name: Archive built app
+        run: ditto -c -k --keepParent dist SmartStitch-macOS.zip
+
       - name: Upload built app
         uses: actions/upload-artifact@v4
         with:
           name: SmartStitch-macOS
-          path: dist/
+          path: SmartStitch-macOS.zip
